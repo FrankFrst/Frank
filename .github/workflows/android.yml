@@ -1,0 +1,66 @@
+name: Frank Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NDK: 28.1.13356709
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache-dependency-path: core/go.mod
+      - name: Compile Compose screens and VPN service
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' "ndk;$NDK"
+          gradle :app:compileDebugKotlin
+      - name: Test subscription parsing and routing
+        working-directory: core
+        run: |
+          go mod tidy
+          go test -tags with_gvisor -ldflags=-checklinkname=0 .
+      - name: Build Android mihomo libraries
+        working-directory: core
+        run: |
+          set -eu
+          bin="$ANDROID_HOME/ndk/$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          build() {
+            target="../app/build/frankJni/$1"
+            mkdir -p "$target"
+            GOOS=android GOARCH="$2" CGO_ENABLED=1 CC="$bin/${3}26-clang" \
+              go build -buildmode=c-shared -tags 'with_gvisor,cmfa' -trimpath \
+              -ldflags='-s -w -checklinkname=0 -extldflags=-Wl,-z,max-page-size=16384' \
+              -o "$target/libfrank.so" ./jni
+            "$bin/llvm-nm" -D "$target/libfrank.so" | grep Java_app_frank_vpn_Core_verify
+          }
+          build arm64-v8a arm64 aarch64-linux-android
+          build armeabi-v7a arm armv7a-linux-androideabi
+          build x86_64 amd64 x86_64-linux-android
+      - name: Assemble and verify signed debug APK
+        run: |
+          gradle :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            unzip -t "$apk" "lib/$abi/libfrank.so"
+          done
+          cp "$apk" Frank-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Frank-debug
+          path: Frank-debug.apk
+          if-no-files-found: error

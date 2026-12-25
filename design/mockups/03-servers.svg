@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 860" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC','Helvetica Neue',Arial,sans-serif">
+  <defs>
+    <clipPath id="scr"><rect x="10" y="10" width="380" height="840" rx="38"/></clipPath>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6C8FF"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="15%" r="55%"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.18"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g clip-path="url(#scr)">
+    <rect x="10" y="10" width="380" height="840" fill="#0E0E14"/>
+    <rect x="10" y="10" width="380" height="840" fill="url(#glow)"/>
+    <text x="38" y="43" font-size="14" font-weight="600" fill="#F2F2F7">9:41</text>
+    <g fill="#F2F2F7">
+      <rect x="290" y="40" width="3" height="5" rx="1"/><rect x="295" y="38" width="3" height="7" rx="1"/><rect x="300" y="35" width="3" height="10" rx="1"/><rect x="305" y="32" width="3" height="13" rx="1"/>
+    </g>
+    <g fill="none" stroke="#F2F2F7" stroke-width="2" stroke-linecap="round">
+      <path d="M317.5 36.5 A12 12 0 0 1 334.5 36.5"/>
+      <path d="M320.7 39.7 A7.5 7.5 0 0 1 331.3 39.7"/>
+    </g>
+    <circle cx="326" cy="44.5" r="1.4" fill="#F2F2F7"/>
+    <rect x="344" y="32.5" width="23" height="12" rx="3.5" fill="none" stroke="#F2F2F7" stroke-opacity="0.5"/>
+    <rect x="346.5" y="35" width="15" height="7" rx="1.5" fill="#F2F2F7"/>
+    <rect x="368" y="36" width="2" height="5" rx="1" fill="#F2F2F7" fill-opacity="0.5"/>
+    <text x="30" y="88" font-size="24" font-weight="700" fill="#F5F5FA">服务器</text>
+    <rect x="316" y="64" width="54" height="30" rx="15" fill="#211E38" stroke="#4B3E7E"/>
+    <text x="343" y="84" font-size="12" font-weight="600" fill="#C9B8F5" text-anchor="middle">测速</text>
+    <rect x="30" y="106" width="340" height="44" rx="14" fill="#181822" stroke="#282836"/>
+    <circle cx="52" cy="125" r="5.5" fill="none" stroke="#7C7C90" stroke-width="2"/>
+    <line x1="56" y1="129" x2="61" y2="134" stroke="#7C7C90" stroke-width="2" stroke-linecap="round"/>
+    <text x="72" y="132" font-size="13.5" fill="#74748A">搜索国家、地区或节点</text>
+    <rect x="30" y="164" width="64" height="32" rx="16" fill="#C9B8F5"/>
+    <text x="62" y="184.5" font-size="12.5" font-weight="700" fill="#1A1430" text-anchor="middle">推荐</text>
+    <rect x="102" y="164" width="64" height="32" rx="16" fill="#1A1A26" stroke="#2A2A3A"/>
+    <text x="134" y="184.5" font-size="12.5" fill="#A0A0B4" text-anchor="middle">全部</text>
+    <rect x="174" y="164" width="64" height="32" rx="16" fill="#1A1A26" stroke="#2A2A3A"/>
+    <text x="206" y="184.5" font-size="12.5" fill="#A0A0B4" text-anchor="middle">收藏</text>
+    <rect x="30" y="212" width="340" height="64" rx="18" fill="#1B1930" stroke="#54449A"/>
+    <circle cx="62" cy="244" r="18" fill="#2E2558"/>
+    <path d="M63 233 L55 245 H60.5 L59 255 L67 243 H61.5 Z" fill="#C9B8F5"/>
+    <text x="90" y="241" font-size="14.5" font-weight="700" fill="#F2F0FF">快速连接</text>
+    <text x="90" y="259" font-size="11.5" fill="#9A94C8">自动选择延迟最低的节点</text>
+    <path d="M350 238 L355 243 L350 248" fill="none" stroke="#9A94C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="30" y="308" font-size="13.5" font-weight="700" fill="#E8E8F5">日本</text>
+    <text x="64" y="308" font-size="11.5" fill="#7C7C90">2 个节点</text>
+    <path d="M350 301 L355 306 L350 311" fill="none" stroke="#8E8EA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 352.5 306)"/>
+    <rect x="30" y="318" width="340" height="62" rx="16" fill="#211D38" stroke="#7C5CFF" stroke-width="1.5"/>
+    <rect x="44" y="338.5" width="30" height="21" rx="5" fill="#F4F4F5"/>
+    <circle cx="59" cy="349" r="5" fill="#E11D48"/>
+    <text x="86" y="349" font-size="14.5" font-weight="700" fill="#F5F5FA">东京 01 · 家宽</text>
+    <text x="86" y="367" font-size="11.5" fill="#9A94C8">VLESS · 0.8x 倍率 · 流媒体</text>
+    <text x="332" y="353" font-size="13" font-weight="700" fill="#4ADE80" text-anchor="end">42 ms</text>
+    <path transform="translate(353,349)" d="M0 -8 L1.1 -3.4 L4.7 -6.5 L2.9 -2.1 L7.6 -2.5 L3.6 0 L7.6 2.5 L2.9 2.1 L4.7 6.5 L1.1 3.4 L0 8 L-1.1 3.4 L-4.7 6.5 L-2.9 2.1 L-7.6 2.5 L-3.6 0 L-7.6 -2.5 L-2.9 -2.1 L-4.7 -6.5 L-1.1 -3.4 Z" fill="#FBBF24"/>
+    <rect x="30" y="388" width="340" height="62" rx="16" fill="#181822" stroke="#282836"/>
+    <rect x="44" y="408.5" width="30" height="21" rx="5" fill="#F4F4F5"/>
+    <circle cx="59" cy="419" r="5" fill="#E11D48"/>
+    <text x="86" y="419" font-size="14.5" font-weight="700" fill="#F5F5FA">东京 02 · IIJ</text>
+    <text x="86" y="437" font-size="11.5" fill="#8E8EA0">VLESS · 1.0x 倍率</text>
+    <text x="332" y="423" font-size="13" font-weight="700" fill="#FBBF24" text-anchor="end">68 ms</text>
+    <path transform="translate(353,419)" d="M0 -8 L1.1 -3.4 L4.7 -6.5 L2.9 -2.1 L7.6 -2.5 L3.6 0 L7.6 2.5 L2.9 2.1 L4.7 6.5 L1.1 3.4 L0 8 L-1.1 3.4 L-4.7 6.5 L-2.9 2.1 L-7.6 2.5 L-3.6 0 L-7.6 -2.5 L-2.9 -2.1 L-4.7 -6.5 L-1.1 -3.4 Z" fill="none" stroke="#6E6E82" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="30" y="458" width="340" height="54" rx="16" fill="#181822" stroke="#282836"/>
+    <rect x="44" y="474.5" width="30" height="21" rx="5" fill="#DE2910"/>
+    <text x="59" y="489" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">HK</text>
+    <text x="86" y="483" font-size="14" font-weight="600" fill="#F2F2FA">香港</text>
+    <text x="86" y="500" font-size="11.5" fill="#8E8EA0">4 个节点</text>
+    <text x="332" y="487" font-size="13" font-weight="700" fill="#4ADE80" text-anchor="end">38 ms</text>
+    <path d="M350 480 L355 485 L350 490" fill="none" stroke="#6E6E82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="30" y="520" width="340" height="54" rx="16" fill="#181822" stroke="#282836"/>
+    <rect x="44" y="536.5" width="30" height="21" rx="5" fill="#DC2626"/>
+    <text x="59" y="551" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">SG</text>
+    <text x="86" y="545" font-size="14" font-weight="600" fill="#F2F2FA">新加坡</text>
+    <text x="86" y="562" font-size="11.5" fill="#8E8EA0">3 个节点</text>
+    <text x="332" y="549" font-size="13" font-weight="700" fill="#FBBF24" text-anchor="end">56 ms</text>
+    <path d="M350 542 L355 547 L350 552" fill="none" stroke="#6E6E82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="30" y="582" width="340" height="54" rx="16" fill="#181822" stroke="#282836"/>
+    <rect x="44" y="598.5" width="30" height="21" rx="5" fill="#3B4A9E"/>
+    <text x="59" y="613" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">US</text>
+    <text x="86" y="607" font-size="14" font-weight="600" fill="#F2F2FA">美国</text>
+    <text x="86" y="624" font-size="11.5" fill="#8E8EA0">6 个节点</text>
+    <text x="332" y="611" font-size="13" font-weight="700" fill="#A0A0B4" text-anchor="end">132 ms</text>
+    <path d="M350 604 L355 609 L350 614" fill="none" stroke="#6E6E82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="30" y="644" width="340" height="54" rx="16" fill="#181822" stroke="#282836"/>
+    <rect x="44" y="660.5" width="30" height="21" rx="5" fill="#1D4ED8"/>
+    <text x="59" y="675" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">TW</text>
+    <text x="86" y="669" font-size="14" font-weight="600" fill="#F2F2FA">台湾</text>
+    <text x="86" y="686" font-size="11.5" fill="#8E8EA0">2 个节点</text>
+    <text x="332" y="673" font-size="13" font-weight="700" fill="#FBBF24" text-anchor="end">61 ms</text>
+    <path d="M350 666 L355 671 L350 676" fill="none" stroke="#6E6E82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="30" y="706" width="340" height="54" rx="16" fill="#181822" stroke="#282836"/>
+    <rect x="44" y="722.5" width="30" height="21" rx="5" fill="#1E40AF"/>
+    <text x="59" y="737" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">KR</text>
+    <text x="86" y="731" font-size="14" font-weight="600" fill="#F2F2FA">韩国</text>
+    <text x="86" y="748" font-size="11.5" fill="#8E8EA0">2 个节点</text>
+    <text x="332" y="735" font-size="13" font-weight="700" fill="#FBBF24" text-anchor="end">71 ms</text>
+    <path d="M350 728 L355 733 L350 738" fill="none" stroke="#6E6E82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="10" y="772" width="380" height="78" fill="#101016"/>
+    <line x1="10" y1="772" x2="390" y2="772" stroke="#20202C"/>
+    <g transform="translate(57.5,800)" fill="none" stroke="#6F6F85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-9 1 L0 -7 L9 1 V9.5 H3.5 V4 H-3.5 V9.5 H-9 Z"/>
+    </g>
+    <text x="57.5" y="829" font-size="10.5" fill="#6F6F85" text-anchor="middle">首页</text>
+    <g transform="translate(152.5,800)" fill="none" stroke="#C9B8F5" stroke-width="2">
+      <rect x="-8.5" y="-9" width="17" height="7" rx="2.5"/>
+      <rect x="-8.5" y="2" width="17" height="7" rx="2.5"/>
+    </g>
+    <text x="152.5" y="829" font-size="10.5" font-weight="600" fill="#C9B8F5" text-anchor="middle">服务器</text>
+    <g transform="translate(247.5,800)" fill="none" stroke="#6F6F85" stroke-width="2">
+      <rect x="-10" y="-7.5" width="20" height="15" rx="3.5"/>
+      <line x1="-10" y1="-2" x2="10" y2="-2"/>
+    </g>
+    <text x="247.5" y="829" font-size="10.5" fill="#6F6F85" text-anchor="middle">订阅</text>
+    <g transform="translate(342.5,800)" fill="none" stroke="#6F6F85" stroke-width="2" stroke-linecap="round">
+      <line x1="-9" y1="-6" x2="9" y2="-6"/>
+      <line x1="-9" y1="0" x2="9" y2="0"/>
+      <line x1="-9" y1="6" x2="9" y2="6"/>
+      <circle cx="-3" cy="-6" r="2.6" fill="#101016"/>
+      <circle cx="4" cy="0" r="2.6" fill="#101016"/>
+      <circle cx="-5" cy="6" r="2.6" fill="#101016"/>
+    </g>
+    <text x="342.5" y="829" font-size="10.5" fill="#6F6F85" text-anchor="middle">设置</text>
+    <rect x="145" y="840" width="110" height="4" rx="2" fill="#2E2E44"/>
+  </g>
+  <rect x="10" y="10" width="380" height="840" rx="38" fill="none" stroke="#2B2B38" stroke-width="1.5"/>
+</svg>
