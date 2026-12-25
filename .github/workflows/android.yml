@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -42,7 +44,7 @@ jobs:
             target="../app/build/frankJni/$1"
             mkdir -p "$target"
             GOOS=android GOARCH="$2" CGO_ENABLED=1 CC="$bin/${3}26-clang" \
-              go build -buildmode=c-shared -tags 'with_gvisor,cmfa' -trimpath \
+              go build -buildvcs=false -buildmode=c-shared -tags 'with_gvisor,cmfa' -trimpath \
               -ldflags='-s -w -checklinkname=0 -extldflags=-Wl,-z,max-page-size=16384' \
               -o "$target/libfrank.so" ./jni
             "$bin/llvm-nm" -D "$target/libfrank.so" | grep Java_app_frank_vpn_Core_verify
