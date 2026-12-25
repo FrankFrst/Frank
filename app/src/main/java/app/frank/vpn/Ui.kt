@@ -187,6 +187,15 @@ object Glyph {
         moveTo(3f, 12f); lineTo(12f, 17f); lineTo(21f, 12f)
         moveTo(3f, 16f); lineTo(12f, 21f); lineTo(21f, 16f)
     }
+    val Search: ImageVector = lineIcon("Search") {
+        moveTo(10.5f, 3.5f); arcTo(7f, 7f, 0f, true, true, 10.5f, 17.5f)
+        moveTo(15.8f, 15.8f); lineTo(21f, 21f)
+    }
+    val Star: ImageVector = lineIcon("Star") {
+        moveTo(12f, 3f); lineTo(14.8f, 8.8f); lineTo(21.2f, 9.7f); lineTo(16.6f, 14.2f)
+        lineTo(17.7f, 20.6f); lineTo(12f, 17.5f); lineTo(6.3f, 20.6f); lineTo(7.4f, 14.2f)
+        lineTo(2.8f, 9.7f); lineTo(9.2f, 8.8f); close()
+    }
     val Subscription: ImageVector = lineIcon("Subscription") {
         moveTo(4f, 6.5f); horizontalLineTo(20f); verticalLineTo(18.5f); horizontalLineTo(4f); close()
         moveTo(4f, 10.5f); horizontalLineTo(20f)

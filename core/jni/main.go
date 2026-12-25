@@ -37,6 +37,16 @@ func Java_app_frank_vpn_Core_parse(env *C.JNIEnv, obj C.jobject, input C.jbyteAr
 	return
 }
 
+//export Java_app_frank_vpn_Core_probe
+func Java_app_frank_vpn_Core_probe(env *C.JNIEnv, obj C.jobject, home, input C.jbyteArray) (result C.jbyteArray) {
+	defer func() { _ = recover() }()
+	data, err := frank.Probe(string(bytes(env, home)), bytes(env, input))
+	if err == nil && len(data) > 0 {
+		result = C.result_bytes(env, unsafe.Pointer(&data[0]), C.jint(len(data)))
+	}
+	return
+}
+
 //export Java_app_frank_vpn_Core_start
 func Java_app_frank_vpn_Core_start(env *C.JNIEnv, obj C.jobject, home, node C.jbyteArray, fd C.jint) (result C.jboolean) {
 	defer func() { _ = recover() }()
