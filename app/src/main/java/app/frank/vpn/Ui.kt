@@ -130,10 +130,10 @@ fun GlassBox(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val motion = !LocalReduceMotion.current
-    val transition = rememberInfiniteTransition(label = "sheen")
-    val phase by transition.animateFloat(0f, 1f, infiniteRepeatable(tween(5200, easing = LinearEasing), RepeatMode.Restart), label = "sheenPhase")
     Box(modifier.glassSurface(shape, tint, strong), content = {
         if (sheen && motion) {
+            val transition = rememberInfiniteTransition(label = "sheen")
+            val phase by transition.animateFloat(0f, 1f, infiniteRepeatable(tween(5200, easing = LinearEasing), RepeatMode.Restart), label = "sheenPhase")
             Canvas(Modifier.matchParentSize()) {
                 val band = size.width * .38f
                 val x = -band + (size.width + band * 2) * phase
