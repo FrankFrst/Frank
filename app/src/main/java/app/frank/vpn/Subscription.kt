@@ -11,6 +11,7 @@ import java.io.File
 import java.io.IOException
 import java.net.URI
 import java.security.KeyStore
+import java.security.MessageDigest
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -20,15 +21,23 @@ import javax.net.ssl.HttpsURLConnection
 internal object Core {
     init { System.loadLibrary("frank") }
     external fun parse(yaml: ByteArray): ByteArray?
+    external fun probe(home: ByteArray, nodes: ByteArray): ByteArray?
     external fun start(home: ByteArray, node: ByteArray, fd: Int): Boolean
     external fun verify(): Boolean
     external fun interrupt()
     external fun stop()
 }
 
-internal class Node(val name: String, val protocol: String, val data: String)
+private fun stableId(value: String): String = MessageDigest.getInstance("SHA-256")
+    .digest(value.encodeToByteArray()).take(16).joinToString("") { "%02x".format(it.toInt() and 0xff) }
+
+internal class Node(val name: String, val protocol: String, val data: String) {
+    val id = stableId("$name\u0000$protocol\u0000$data")
+}
+
 internal class Profile(val url: String, val nodes: List<Node>, val selected: Int) {
     val current get() = nodes[selected]
+    val fingerprint = stableId(nodes.map { it.id }.sorted().joinToString("\u0000"))
 }
 
 internal class ImportFailure(val reason: String) : Exception()

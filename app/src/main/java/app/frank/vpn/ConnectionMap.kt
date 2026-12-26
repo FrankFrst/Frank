@@ -91,8 +91,10 @@ internal fun ConnectionMap(name: String, phase: Phase, action: String, height: D
     val focus by animateFloatAsState(if (pending || linked) 1f else 0f,
         tween(if (reduced) 0 else 820, easing = FastOutSlowInEasing), label = "camera")
     val lock by animateFloatAsState(if (linked) 1f else 0f, tween(if (reduced || !linked) 0 else 480), label = "seal")
-    val wave by rememberInfiniteTransition(label = "route").animateFloat(0f, 1f,
-        infiniteRepeatable(tween(1900, easing = LinearEasing)), label = "wave")
+    val wave = if (pending && !reduced) {
+        rememberInfiniteTransition(label = "route").animateFloat(0f, 1f,
+            infiniteRepeatable(tween(1900, easing = LinearEasing)), label = "wave")
+    } else null
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val press by animateFloatAsState(if (pressed && !reduced) .91f else 1f, tween(130), label = "press")
@@ -101,14 +103,15 @@ internal fun ConnectionMap(name: String, phase: Phase, action: String, height: D
         Canvas(Modifier.fillMaxSize()) {
             val pixelsPerDegree = size.width / 360f * (1.03f + focus * if (region != null) 1.22f else .08f)
             val camera = Offset(0f, -12f) * (1 - focus) + (region ?: Offset(0f, -12f)) * focus
-            val progress = if (pending && !reduced) wave else .56f
+            val progress = if (pending && !reduced) wave?.value ?: .56f else .56f
             val unit = size.minDimension * .45f
             drawSoftGlow(center, unit * 1.45f, IceDeep, .13f + .12f * focus)
             fun map(lens: Float) {
                 val s = pixelsPerDegree * lens
                 withTransform({
-                    scale(s, s, center)
-                    translate((center.x - camera.x) * s, (center.y - camera.y) * s)
+                    translate(center.x, center.y)
+                    scale(s, s, Offset.Zero)
+                    translate(-camera.x, -camera.y)
                 }) {
                     for (i in -1..1) translate(360f * i, 0f) {
                         land?.let {
